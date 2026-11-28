@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=ALTIMIT
+Description=ALTIMIT SDDM theme development preview
+Type=sddm-theme
+Author=ALTIMIT
+Version=0.5.1
+MainScript=Main.qml
+Theme-Id=altimit
+Theme-API=2.0
