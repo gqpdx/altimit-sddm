@@ -1,6 +1,6 @@
 # ALTIMIT SDDM Theme
 
-A responsive SDDM greeter inspired by the ALTIMIT OS login concept.
+A responsive SDDM greeter for ALTIMIT OS.
 
 ## Features
 
@@ -8,10 +8,17 @@ A responsive SDDM greeter inspired by the ALTIMIT OS login concept.
 - Animated particle network background.
 - Login controls open from the connection prompt.
 - Session selection in the bottom-right cog menu.
+- Ambient music and interface sounds from the supplied audio files.
 
 ## Install
 
-From the theme directory, copy the files into SDDM's theme folder:
+On Arch, install Qt Multimedia and an MP3 decoder:
+
+```sh
+sudo pacman -S qt5-multimedia gst-libav gst-plugins-good
+```
+
+From the extracted theme directory, copy the files into SDDM's theme folder:
 
 ```sh
 sudo install -d /usr/share/sddm/themes/altimit
@@ -19,6 +26,7 @@ sudo cp -a . /usr/share/sddm/themes/altimit/
 ```
 
 Set `Current=altimit` under `[Theme]` in your SDDM configuration.
+
 
 ## Assets
 

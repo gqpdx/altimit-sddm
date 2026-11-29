@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import SddmComponents 2.0
+import QtMultimedia 5.0
 
 Rectangle {
     id: root
@@ -29,16 +30,74 @@ Rectangle {
     function openLoginForm() {
         if (formVisible)
             return
+        playSound(confirmAudio)
         formVisible = true
         statusText = ""
         root.forceActiveFocus()
     }
 
     function closeLoginForm() {
+        if (!formVisible)
+            return
+        playSound(cancelAudio)
         formVisible = false
         statusText = ""
         passwordInput.text = ""
         connectionPrompt.forceActiveFocus()
+    }
+
+    function initializeAudio() {
+        if (!primaryScreen)
+            return
+        ambientAudio.play()
+    }
+
+    function playSound(player) {
+        if (!primaryScreen)
+            return
+        player.stop()
+        player.play()
+    }
+
+    Audio {
+        id: ambientAudio
+        source: "sound/altimit-title-screen.mp3"
+        autoLoad: true
+        loops: Audio.Infinite
+        volume: 0.28
+        onErrorChanged: if (error !== Audio.NoError) console.warn("ALTIMIT ambience: " + errorString)
+    }
+
+    Audio {
+        id: confirmAudio
+        source: "sound/altimit-confirm.mp3"
+        autoLoad: true
+        volume: 0.72
+        onErrorChanged: if (error !== Audio.NoError) console.warn("ALTIMIT confirm sound: " + errorString)
+    }
+
+    Audio {
+        id: cancelAudio
+        source: "sound/altimit-cancel.mp3"
+        autoLoad: true
+        volume: 0.72
+        onErrorChanged: if (error !== Audio.NoError) console.warn("ALTIMIT cancel sound: " + errorString)
+    }
+
+    Audio {
+        id: loggingAudio
+        source: "sound/altimit-logging.mp3"
+        autoLoad: true
+        volume: 0.72
+        onErrorChanged: if (error !== Audio.NoError) console.warn("ALTIMIT login sound: " + errorString)
+    }
+
+    Audio {
+        id: selectAudio
+        source: "sound/altimit-select.mp3"
+        autoLoad: true
+        volume: 0.72
+        onErrorChanged: if (error !== Audio.NoError) console.warn("ALTIMIT failure sound: " + errorString)
     }
 
     Canvas {
@@ -141,6 +200,7 @@ Rectangle {
         function onLoginFailed() {
             if (!primaryScreen)
                 return
+            root.playSound(selectAudio)
             passwordInput.text = ""
             root.statusText = "LOGIN FAILED — TRY AGAIN"
             passwordInput.forceActiveFocus()
@@ -148,6 +208,7 @@ Rectangle {
         function onLoginSucceeded() {
             if (!primaryScreen)
                 return
+            root.playSound(loggingAudio)
             root.statusText = "LOGIN ACCEPTED"
         }
         function onInformationMessage(message) {
@@ -455,6 +516,7 @@ Rectangle {
     }
 
     Component.onCompleted: {
+        initializeAudio()
         if (primaryScreen)
             connectionPrompt.forceActiveFocus()
     }
